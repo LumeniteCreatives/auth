@@ -14,7 +14,7 @@ export default async function LoginPage({
   if (session?.user && step !== "name") {
     const user = session.user as { needsProfile?: boolean };
     if (!user.needsProfile) {
-      redirect(next ?? "https://dashboard.limelightcreatives.org/");
+      redirect(next ?? "https://dashboard.lumenitecreatives.org/");
     }
   }
 

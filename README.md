@@ -1,2 +1,2 @@
-# Limelight Creatives Auth
-Authorisation system for all of Limelight Creatives' services
+# Lumenite Creatives Auth
+Authorisation system for all of Lumenite Creatives' services

@@ -21,18 +21,18 @@ function Sparkle(props: React.SVGProps<SVGSVGElement>) {
 // Only allow redirecting to your own subdomains, never to an arbitrary host
 // a "next" param could smuggle in.
 function sanitizeNext(next: string | null): string {
-  if (!next) return "https://limelightcreatives.org";
+  if (!next) return "https://lumenitecreatives.org";
   try {
     const url = next.startsWith("http")
       ? new URL(next)
-      : new URL(next, "https://limelightcreatives.org");
-    if (url.hostname.endsWith("limelightcreatives.org")) {
+      : new URL(next, "https://lumenitecreatives.org");
+    if (url.hostname.endsWith("lumenitecreatives.org")) {
       return url.toString();
     }
   } catch {
     // fall through to default
   }
-  return "https://limelightcreatives.org";
+  return "https://lumenitecreatives.org";
 }
 
 type Step = "email" | "code" | "name" | "notice";
@@ -101,7 +101,7 @@ function LoginForm() {
     }
   }
 
-  // Already signed in (e.g. via another Limelight service) and opened an invite link:
+  // Already signed in (e.g. via another lumenite service) and opened an invite link:
   // skip the email form and just redeem.
   useEffect(() => {
     if (!invite || authStatus !== "authenticated" || manualFlow.current) return;
@@ -196,12 +196,12 @@ function LoginForm() {
           {step === "email" && (
             <>
               <h1 className="mb-2 text-3xl font-display font-bold" style={{ color: "var(--foreground)" }}>
-                {invite ? "Join Limelight Creatives" : "Sign in"}
+                {invite ? "Join Lumenite Creatives" : "Sign in"}
               </h1>
               <p className="mb-8 text-sm" style={{ color: "var(--foreground)", opacity: 0.65 }}>
                 {invite
-                  ? "You have been invited to join as a staff member! Enter your email and we’ll send you a 6-digit code."
-                  : "We’ll email you a 6-digit code."}
+                  ? "You have been invited to join as a staff member. Enter your email and we'll send you a 6-digit code."
+                  : "Sign in to your Lumenite account."}
               </p>
 
               <form onSubmit={handleSendCode} className="flex flex-col gap-3">
@@ -278,10 +278,10 @@ function LoginForm() {
           {step === "notice" && (
             <>
               <h1 className="mb-2 text-2xl font-display font-bold" style={{ color: "var(--foreground)" }}>
-                You’re signed in
+                Something went wrong
               </h1>
               <p className="mb-8 text-sm" style={{ color: "var(--foreground)", opacity: 0.65 }}>
-                {inviteMsg || "We couldn’t apply that invite link."}
+                {inviteMsg || "We couldn't apply that invite link."}
               </p>
               <Button type="button" onClick={() => finish(true)} className="w-full text-center">
                 Continue
@@ -292,7 +292,7 @@ function LoginForm() {
           {step === "name" && (
             <>
               <h1 className="mb-2 text-2xl font-display font-bold" style={{ color: "var(--foreground)" }}>
-                Welcome to Limelight Creatives!
+                Welcome to Lumenite Creatives!
               </h1>
               <p className="mb-8 text-sm" style={{ color: "var(--foreground)", opacity: 0.65 }}>
                 Let us know your name and you're all set.
